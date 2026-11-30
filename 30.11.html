@@ -36,12 +36,11 @@
             var count = Number(document.getElementById("count").value);
             var sum = price * count;
             var row = document.getElementById("orders").insertRow();
+            var ids = ["buyer", "date", "product", "price", "count"];
 
-            row.insertCell().textContent = document.getElementById("buyer").value;
-            row.insertCell().textContent = document.getElementById("date").value;
-            row.insertCell().textContent = document.getElementById("product").value;
-            row.insertCell().textContent = price;
-            row.insertCell().textContent = count;
+            for (var i = 0; i < ids.length; i++) {
+                row.insertCell().textContent = document.getElementById(ids[i]).value;
+            }
             row.insertCell().textContent = sum.toFixed(2);
 
             total = total + sum;
