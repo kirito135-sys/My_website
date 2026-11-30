@@ -9,11 +9,11 @@
 
     <h1>Заказ</h1>
     <form onsubmit="add(); return false;">
-        <p>Покупатель: <input id="buyer" required></p>
-        <p>Дата: <input type="date" id="date" required></p>
-        <p>Товар: <input id="product" required></p>
-        <p>Цена: <input type="number" id="price" min="0.01" step="0.01" required></p>
-        <p>Количество: <input type="number" id="count" min="1" step="1" required></p>
+        <p>Покупатель: <input required></p>
+        <p>Дата: <input type="date" required></p>
+        <p>Товар: <input required></p>
+        <p>Цена: <input type="number" min="0.01" step="0.01" required></p>
+        <p>Количество: <input type="number" min="1" step="1" required></p>
 
         <button>Добавить товар</button>
         <button type="button" onclick="finish()">Завершить заказ</button>
@@ -32,17 +32,15 @@
         var total = 0;
 
         function add() {
-            var price = Number(document.getElementById("price").value);
-            var count = Number(document.getElementById("count").value);
-            var sum = price * count;
+            var inputs = document.querySelectorAll("form input");
             var row = document.getElementById("orders").insertRow();
-            var ids = ["buyer", "date", "product", "price", "count"];
 
-            for (var i = 0; i < ids.length; i++) {
-                row.insertCell().textContent = document.getElementById(ids[i]).value;
+            for (var i = 0; i < inputs.length; i++) {
+                row.insertCell().textContent = inputs[i].value;
             }
-            row.insertCell().textContent = sum.toFixed(2);
 
+            var sum = inputs[3].value * inputs[4].value;
+            row.insertCell().textContent = sum.toFixed(2);
             total = total + sum;
             document.getElementById("total").textContent = "";
         }
