@@ -8,7 +8,7 @@
     <div id="menu"><script src="menu.js"></script></div>
 
     <h1>Заказ</h1>
-    <form onsubmit="add(this); return false;">
+    <form id="orderForm">
         <p>Покупатель: <input required></p>
         <p>Дата: <input type="date" required></p>
         <p>Товар: <input required></p>
@@ -30,8 +30,10 @@
 
     <script>
         var total = 0;
+        var f = document.getElementById("orderForm");
+        f.onsubmit = add;
 
-        function add(f) {
+        function add() {
             var row = document.getElementById("orders").insertRow();
 
             for (var i = 0; i < 5; i++)
@@ -40,6 +42,7 @@
             var sum = f[3].value * f[4].value;
             row.insertCell().textContent = sum;
             total += sum;
+            return false;
         }
 
         function finish() {
