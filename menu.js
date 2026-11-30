@@ -25,6 +25,8 @@ document.write(
     ' ' +
     '<button onclick="location.href=\'SpisokAndhislo.html\'">16.11</button>'+
     ' ' +
-    '<button onclick="location.href=\'svetofor.html\'">Светофор</button>');
+    '<button onclick="location.href=\'svetofor.html\'">Светофор</button>'+
+    ' ' +
+    '<button onclick="location.href=\'30.11.html\'">30.11</button>');
 
 
