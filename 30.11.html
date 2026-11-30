@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Заказ — 30.11</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu"><script src="menu.js"></script></div>
+
+    <h1>Заказ</h1>
+
+    <form onsubmit="addItem(); return false;">
+        <label>Покупатель:
+            <input type="text" id="buyer" required>
+        </label>
+        <label>Дата:
+            <input type="date" id="date" required>
+        </label>
+        <label>Товар:
+            <input type="text" id="product" required>
+        </label>
+        <label>Цена:
+            <input type="number" id="price" min="0.01" step="0.01" required>
+        </label>
+        <label>Количество:
+            <input type="number" id="count" min="1" step="1" required>
+        </label>
+
+        <button type="submit">Добавить товар</button>
+        <button type="button" onclick="finishOrder()">Завершить заказ</button>
+    </form>
+
+    <h2>Таблица заказов</h2>
+    <table border="1" id="orders">
+        <tr>
+            <th>Покупатель</th>
+            <th>Дата</th>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Стоимость</th>
+        </tr>
+    </table>
+
+    <p id="total"></p>
+
+    <script>
+        let total = 0;
+
+        function addItem() {
+            let buyer = document.getElementById("buyer").value;
+            let date = document.getElementById("date").value;
+            let product = document.getElementById("product").value;
+            let price = Number(document.getElementById("price").value);
+            let count = Number(document.getElementById("count").value);
+            let sum = price * count;
+
+            let row = document.getElementById("orders").insertRow();
+            row.insertCell().textContent = buyer;
+            row.insertCell().textContent = date;
+            row.insertCell().textContent = product;
+            row.insertCell().textContent = price.toFixed(2);
+            row.insertCell().textContent = count;
+            row.insertCell().textContent = sum.toFixed(2);
+
+            total += sum;
+
+            document.getElementById("product").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("count").value = "";
+            document.getElementById("total").textContent = "";
+        }
+
+        function finishOrder() {
+            document.getElementById("total").textContent =
+                "Общая стоимость заказа: " + total.toFixed(2) + " руб.";
+        }
+    </script>
+</body>
+</html>
