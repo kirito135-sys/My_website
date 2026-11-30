@@ -32,22 +32,19 @@
         var total = 0;
 
         function add() {
-            var inputs = document.querySelectorAll("form input");
+            var inputs = document.querySelectorAll("input");
             var row = document.getElementById("orders").insertRow();
 
-            for (var i = 0; i < inputs.length; i++) {
+            for (var i = 0; i < 5; i++)
                 row.insertCell().textContent = inputs[i].value;
-            }
 
             var sum = inputs[3].value * inputs[4].value;
-            row.insertCell().textContent = sum.toFixed(2);
-            total = total + sum;
-            document.getElementById("total").textContent = "";
+            row.insertCell().textContent = sum;
+            total += sum;
         }
 
         function finish() {
-            document.getElementById("total").textContent =
-                "Общая стоимость: " + total.toFixed(2) + " руб.";
+            document.getElementById("total").textContent = "Всего: " + total + " руб.";
         }
     </script>
 </body>
