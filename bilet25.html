@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Билет 25 — Тест</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu"><script src="menu.js"></script></div>
+
+    <h1>Билет №25. Тест по информатике</h1>
+    <form id="testForm">
+        <h3>1. Как называется устройство для вывода изображения?</h3>
+        <input type="text" name="answer" required>
+
+        <h3>2. Что такое информация?</h3>
+        <label><input type="radio" name="choice" value="0" required> Часть компьютера</label>
+        <label><input type="radio" name="choice" value="1"> Сведения об окружающем мире</label>
+        <label><input type="radio" name="choice" value="0"> Название программы</label>
+
+        <h3>3. Какие устройства относятся к устройствам ввода?</h3>
+        <label><input type="checkbox" name="keyboard"> Клавиатура</label>
+        <label><input type="checkbox" name="mouse"> Мышь</label>
+        <label><input type="checkbox" name="printer"> Принтер</label>
+
+        <button type="submit">Проверить ответы</button>
+    </form>
+
+    <h2 id="result"></h2>
+
+    <script>
+        var f = document.getElementById("testForm");
+        f.onsubmit = check;
+
+        function check() {
+            var n = 0;
+
+            if (f.elements["answer"].value.trim().toLowerCase() == "монитор") n++;
+            if (f.elements["choice"].value == "1") n++;
+            if (f.elements["keyboard"].checked && f.elements["mouse"].checked && !f.elements["printer"].checked) n++;
+
+            var mark = 2;
+            if (n == 1) mark = 3;
+            if (n == 2) mark = 4;
+            if (n == 3) mark = 5;
+
+            document.getElementById("result").textContent =
+                "Правильных ответов: " + n + " из 3. Оценка: " + mark;
+            return false;
+        }
+    </script>
+</body>
+</html>
