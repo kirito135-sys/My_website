@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Билет 26 — Слайд-шоу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu"><script src="menu.js"></script></div>
+
+    <h1>Билет №26. Слайд-шоу</h1>
+    <p>Картинки меняются автоматически каждые 2 секунды.</p>
+
+    <img id="picture" src="img/p1.png" width="450" alt="Картинка слайд-шоу">
+
+    <script>
+        var i = 1;
+
+        function change() {
+            i++;
+            if (i == 5) i = 1;
+            document.getElementById("picture").src = "img/p" + i + ".png";
+        }
+
+        setInterval(change, 2000);
+    </script>
+</body>
+</html>
