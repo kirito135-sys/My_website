@@ -1,20 +1,35 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <title>тест</title>
+    <title>Тест — арбуз</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<input type="text" id="number"> <button onclick="click">ответ</button>
-<p id="otvet"></p>
-<script>
-    var namber=Number(getElementById('number'));
-    function click
-    if (number>4){
-        if(numer%2==0)
-            document.getElementById('otvet').innerHTML ="yes";
-             else document.getElementById('otvet').innerHTML ="yes";
-    }            
-</script>
+    <div id="menu"><script src="menu.js"></script></div>
+
+    <h1>Задача про арбуз</h1>
+    <p>Два программиста купили арбуз. Они хотят разделить его
+    на две части, чтобы вес каждой части был чётным.</p>
+
+    <form id="testForm">
+        <p>Вес арбуза (кг): <input type="number" id="number" min="1" step="1" required></p>
+        <button>Проверить</button>
+    </form>
+    <p id="otvet"></p>
+
+    <script>
+        document.getElementById("testForm").onsubmit = check;
+
+        function check() {
+            var n = Number(document.getElementById("number").value);
+
+            if (n > 2 && n % 2 == 0)
+                document.getElementById("otvet").textContent = "Подходит";
+            else
+                document.getElementById("otvet").textContent = "Не подходит";
+
+            return false;
+        }
+    </script>
 </body>
 </html>
