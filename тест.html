@@ -11,24 +11,16 @@
     <p>Два программиста купили арбуз. Они хотят разделить его
     на две части, чтобы вес каждой части был чётным.</p>
 
-    <form id="testForm">
-        <p>Вес арбуза (кг): <input type="number" id="number" min="1" step="1" required></p>
-        <button>Проверить</button>
-    </form>
-    <p id="otvet"></p>
+    <p>Вес арбуза (кг): <input type="number" id="number" min="1" step="1"></p>
+    <button onclick="check()">Проверить</button>
 
     <script>
-        document.getElementById("testForm").onsubmit = check;
-
         function check() {
             var n = Number(document.getElementById("number").value);
-
             if (n > 2 && n % 2 == 0)
-                document.getElementById("otvet").textContent = "Подходит";
+                alert("Подходит");
             else
-                document.getElementById("otvet").textContent = "Не подходит";
-
-            return false;
+                alert("Не подходит");
         }
     </script>
 </body>
