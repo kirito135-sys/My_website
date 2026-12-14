@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Билет 18 — форма</title>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="ticket18">
+    <div id="menu"><script src="menu.js"></script></div>
+    <h1>Билет №18 — проверка формы</h1>
+    <p>Заполни все поля. Браузер проверит имя, телефон, электронную почту и город.</p>
+
+    <form id="form18">
+        <label>Имя:
+            <input type="text" name="name" required>
+        </label>
+        <label>Телефон (от 12 до 16 символов):
+            <input type="tel" name="phone" minlength="12" maxlength="16" required placeholder="+7 999 123-45-67">
+        </label>
+        <label>Email:
+            <input type="email" name="email" required placeholder="example@mail.ru">
+        </label>
+        <label>Город:
+            <select name="city" required>
+                <option value="">Выбери город</option>
+                <option value="Москва">Москва</option>
+                <option value="Санкт-Петербург">Санкт-Петербург</option>
+                <option value="Казань">Казань</option>
+                <option value="Слободской">Слободской</option>
+            </select>
+        </label>
+        <button type="submit">Проверить данные</button>
+    </form>
+
+    <script>
+        document.getElementById("form18").onsubmit = function() {
+            alert("Все поля заполнены правильно!");
+            return false;
+        };
+    </script>
+</body>
+</html>
