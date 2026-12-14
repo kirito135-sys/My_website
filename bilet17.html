@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Билет 17 — смена темы</title>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="ticket17">
+    <div id="menu"><script src="menu.js"></script></div>
+    <h1>Билет №17 — светлая и тёмная тема</h1>
+    <p>Нажми кнопку, чтобы поменять оформление всей страницы.</p>
+    <button onclick="theme()">Сменить тему</button>
+
+    <div class="panel17">
+        <h2>Моя учебная страница</h2>
+        <p>На этой странице есть заголовок, текст, список, ссылка, кнопка и поле ввода.</p>
+        <ul>
+            <li>HTML создаёт элементы.</li>
+            <li>CSS меняет внешний вид.</li>
+            <li>JavaScript переключает тему.</li>
+        </ul>
+        <label>Имя: <input type="text" placeholder="Напиши своё имя"></label>
+        <p><a href="index.html">Перейти на главную</a></p>
+    </div>
+
+    <script>
+        function theme() {
+            document.body.classList.toggle("dark17");
+        }
+    </script>
+</body>
+</html>
