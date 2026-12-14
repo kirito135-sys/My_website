@@ -31,6 +31,4 @@ document.write(
     ' ' +
     '<button onclick="location.href=\'bilet25.html\'">Тест</button>' +
     ' ' +
-    '<button onclick="location.href=\'bilet26.html\'">Слайд-шоу</button>' +
-    ' ' +
-    '<button onclick="location.href=\'тест.html\'">задача</button>');
+    '<button onclick="location.href=\'bilet26.html\'">Слайд-шоу</button>');
