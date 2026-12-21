@@ -402,7 +402,6 @@ ul.fire-list li:hover {
 .rombs {
     display: grid;
     grid-template-columns: 37% 33% 30%;
-    place-items: center;
     max-width: 760px;
     min-height: 100vh;
     margin: auto;
