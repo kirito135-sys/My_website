@@ -399,15 +399,6 @@ ul.fire-list li:hover {
 }
 
 /* ===== Ромбы ===== */
-.rombs {
-    display: grid;
-    grid-template-columns: 37% 33% 30%;
-    max-width: 760px;
-    min-height: 100vh;
-    margin: auto;
-    padding: 70px 20px;
-    background: #e5e9f1;
-}
 
 .rombs .romb {
     width: 66%;
