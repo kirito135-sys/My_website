@@ -445,3 +445,13 @@ ul.fire-list li:hover {
         flex-shrink: 1;
     }
 }
+
+.rombs #blue.orange { background: orange; }
+.rombs #green.circle {
+    border-radius: 50%;
+    width: 95px;
+    height: 95px;
+}
+.rombs #red.up {
+    transform: translateY(-50px) rotate(45deg);
+}
