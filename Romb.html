@@ -1,10 +1,108 @@
-<html>
-  <head>
-    <title> Ромбы</title>
-   <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-     <div id="menu"><script src="menu.js"></script></div>
-    
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ромбы — Билет № 10</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        main {
+            max-width: 760px;
+            margin: 32px auto;
+        }
+
+        header { color: #4946bb; font-weight: bold; }
+        h1 { margin: 4px 0 22px; font-size: clamp(24px, 5vw, 36px); }
+
+        .figure, .actions {
+            display: grid;
+            grid-template-columns: 37% 33% 30%;
+            place-items: center;
+            text-align: center;
+            padding: 0 4%;
+        }
+
+        .figure {
+            background: #e5e9f1;
+            border-radius: 12px;
+            padding: 9% 4%;
+        }
+
+        .romb {
+            width: 66%;
+            aspect-ratio: 1;
+            transform: rotate(45deg);
+            border-radius: 8%;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: 0.3s;
+        }
+
+        #blue { background: #3832df; }
+        #green { background: #08733a; }
+        #red { background: #dc252c; width: 60%; }
+
+        #blue.orange { background: #ed7700; }
+        #green.circle { border-radius: 50%; }
+        #red.up { transform: translateY(-27%) rotate(45deg) scale(1.25); }
+
+        .actions { margin: 18px 0; font-size: clamp(13px, 3vw, 17px); }
+        .actions b { padding: 0 4px; }
+        .hint { text-align: center; color: #536078; font-size: 14px; margin-bottom: 28px; }
+        details { border-top: 1px solid #dce1e9; padding: 14px 0; }
+        summary { font-weight: bold; cursor: pointer; }
+        code { color: #4239ae; }
+    </style>
+</head>
+<body>
+    <div id="menu"><script src="menu.js"></script></div>
+
+    <main>
+        <header>Билет № 10 · Приложение № 4</header>
+        <h1>События JavaScript</h1>
+
+        <div class="figure">
+            <div class="romb" id="blue"></div>
+            <div class="romb" id="green"></div>
+            <div class="romb" id="red"></div>
+        </div>
+
+        <div class="actions">
+            <b>Наведи курсор</b>
+            <b>Нажми один раз</b>
+            <b>Нажми дважды</b>
+        </div>
+
+        <p class="hint">На телефоне коснись синего ромба. Чтобы вернуть фигуре исходный вид, повтори действие.</p>
+
+        <details>
+            <summary>Как работают три обработчика</summary>
+            <p><code>onpointerenter</code> срабатывает при наведении курсора или касании экрана. Синий ромб становится оранжевым.</p>
+            <p><code>onclick</code> срабатывает при одном нажатии. У зелёного ромба скругляются углы, и он становится кругом.</p>
+            <p><code>ondblclick</code> срабатывает при двойном нажатии. Красный ромб поднимается и увеличивается на 25%.</p>
+            <p>Каждый ромб — это квадратный блок <code>&lt;div&gt;</code>, повёрнутый на 45°. Метод <code>getElementById</code> находит блок по его <code>id</code>. Внутри обработчика <code>this</code> обозначает этот блок. Метод <code>classList.toggle</code> добавляет класс при первом действии и убирает при повторном. Внешний вид каждого класса задан в CSS.</p>
+        </details>
+
+        <details>
+            <summary>Задание 1. Что такое JavaScript и контейнер body?</summary>
+            <p><b>JavaScript</b> — язык программирования. С его помощью страница реагирует на действия пользователя, меняет текст и оформление, проверяет данные формы и получает данные с сервера без перезагрузки.</p>
+            <p><b>Правила и соглашения.</b> Язык различает регистр букв. Например, <code>color</code> и <code>Color</code> — разные имена. Имена переменных и функций обычно начинают со строчной буквы, а каждое следующее слово пишут с заглавной, например <code>changeColor</code>. Внутри блоков кода делают отступы.</p>
+            <p><b>Тело документа</b> — часть HTML между тегами <code>&lt;body&gt;</code> и <code>&lt;/body&gt;</code>. Этот контейнер содержит заголовки, текст, рисунки и другие элементы страницы. В JavaScript к нему обращаются через <code>document.body</code>.</p>
+        </details>
+    </main>
+
+    <script>
+        document.getElementById("blue").onpointerenter = function() {
+            this.classList.toggle("orange");
+        };
+
+        document.getElementById("green").onclick = function() {
+            this.classList.toggle("circle");
+        };
+
+        document.getElementById("red").ondblclick = function() {
+            this.classList.toggle("up");
+        };
+    </script>
+</body>
 </html>
