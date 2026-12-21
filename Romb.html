@@ -5,41 +5,23 @@
     <title>Ромбы</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="rombs">
      <div id="menu"><script src="menu.js"></script></div>
-    <div class="rombs">
-        <div class="romb" id="blue"></div>
-        <div class="romb" id="green"></div>
-        <div class="romb" id="red"></div>
-    </div>
+    <div class="romb" id="blue"></div>
+    <div class="romb" id="green"></div>
+    <div class="romb" id="red"></div>
 
-    <script>
-        var blue = document.getElementById("blue");
-        var green = document.getElementById("green");
-        var red = document.getElementById("red");
-
-        blue.onmouseover = function() {
-            blue.style.backgroundColor = blue.style.backgroundColor == "orange" ? "blue" : "orange";
+      <script>
+        document.getElementById("blue").onpointerenter = function() {
+            this.classList.toggle("orange");
         };
 
-        green.onclick = function() {
-            if (green.style.borderRadius == "50%") {
-                green.style.borderRadius = "5px";
-                green.style.width = "75px";
-                green.style.height = "75px";
-            } else {
-                green.style.borderRadius = "50%";
-                green.style.width = "95px";
-                green.style.height = "95px";
-            }
+        document.getElementById("green").onclick = function() {
+            this.classList.toggle("circle");
         };
 
-        red.ondblclick = function() {
-            if (red.style.marginTop == "-100px") {
-                red.style.marginTop = "0px";
-            } else {
-                red.style.marginTop = "-100px";
-            }
+        document.getElementById("red").ondblclick = function() {
+            this.classList.toggle("up");
         };
     </script>
 </body>
