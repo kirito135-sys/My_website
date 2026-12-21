@@ -407,7 +407,7 @@ ul.fire-list li:hover {
     max-width: 650px;
     min-height: 300px;
     margin: 30px auto;
-    background: #e5e9f1;
+
 }
 
 .rombs .romb {
@@ -453,5 +453,7 @@ ul.fire-list li:hover {
     height: 95px;
 }
 .rombs #red.up {
+    width: 85px;
+    height: 85px;
     transform: translateY(-50px) rotate(45deg);
 }
