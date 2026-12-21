@@ -400,26 +400,24 @@ ul.fire-list li:hover {
 
 /* ===== Ромбы ===== */
 .rombs {
-    display: grid;
-    grid-template-columns: 37% 33% 30%;
-    place-items: center;
-    max-width: 760px;
-    min-height: 100vh;
-    margin: auto;
-    padding: 70px 20px;
-    background: #e5e9f1;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 100px;
 }
 
 .rombs .romb {
-    width: 66%;
-    aspect-ratio: 1;
+    width: 70px;
+    height: 70px;
     transform: rotate(45deg);
-    border-radius: 8%;
     cursor: pointer;
     touch-action: manipulation;
-    transition: 0.3s;
 }
 
-.rombs #blue { background: #3832df; }
-.rombs #green { background: #08733a; }
-.rombs #red { background: #dc252c; width: 60%; }
+.rombs #blue { background: blue; }
+.rombs #green { background: green; }
+.rombs #red { background: red; }
+
+.rombs #blue.orange { background: orange; }
+.rombs .circle { border-radius: 50%; }
+.rombs .up { transform: translateY(-50px) rotate(45deg); }
