@@ -37,4 +37,6 @@ document.write(
     ' ' +
     '<button onclick="location.href=\'bilet17.html\'">Билет 17</button>' +
     ' ' +
-    '<button onclick="location.href=\'bilet18.html\'">Билет 18</button>');
+    '<button onclick="location.href=\'bilet18.html\'">Билет 18</button>'+
+    ' ' +
+    '<button onclick="location.href=\'bilet18.html\'">Ромбы</button>');
