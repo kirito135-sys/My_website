@@ -3,7 +3,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ромбы</title>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
      <div id="menu"><script src="menu.js"></script></div>
@@ -18,20 +18,14 @@
         var green = document.getElementById("green");
         var red = document.getElementById("red");
 
-        blue.onmouseenter = function() {
-            blue.style.backgroundColor = "orange";
-        };
-
-        blue.onmouseleave = function() {
-            blue.style.backgroundColor = "blue";
-        };
-
-        blue.ontouchstart = function() {
+        blue.onmouseover = function() {
             blue.style.backgroundColor = "orange";
         };
 
         green.onclick = function() {
             green.style.borderRadius = "50%";
+            green.style.width = "95px";
+            green.style.height = "95px";
         };
 
         red.ondblclick = function() {
