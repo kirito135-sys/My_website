@@ -423,7 +423,3 @@ ul.fire-list li:hover {
 .rombs #blue { background: #3832df; }
 .rombs #green { background: #08733a; }
 .rombs #red { background: #dc252c; width: 60%; }
-
-.rombs #blue.orange { background: #ed7700; }
-.rombs #green.circle { border-radius: 50%; }
-.rombs #red.up { transform: translateY(-27%) rotate(45deg) scale(1.25); }
