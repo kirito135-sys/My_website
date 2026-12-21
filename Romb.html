@@ -3,7 +3,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ромбы</title>
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
      <div id="menu"><script src="menu.js"></script></div>
@@ -19,17 +19,27 @@
         var red = document.getElementById("red");
 
         blue.onmouseover = function() {
-            blue.style.backgroundColor = "orange";
+            blue.style.backgroundColor = blue.style.backgroundColor == "orange" ? "blue" : "orange";
         };
 
         green.onclick = function() {
-            green.style.borderRadius = "50%";
-            green.style.width = "95px";
-            green.style.height = "95px";
+            if (green.style.borderRadius == "50%") {
+                green.style.borderRadius = "5px";
+                green.style.width = "75px";
+                green.style.height = "75px";
+            } else {
+                green.style.borderRadius = "50%";
+                green.style.width = "95px";
+                green.style.height = "95px";
+            }
         };
 
         red.ondblclick = function() {
-            red.style.transform = "translateY(-50px) rotate(45deg)";
+            if (red.style.marginTop == "-100px") {
+                red.style.marginTop = "0px";
+            } else {
+                red.style.marginTop = "-100px";
+            }
         };
     </script>
 </body>
