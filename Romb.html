@@ -3,7 +3,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ромбы</title>
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
      <div id="menu"><script src="menu.js"></script></div>
@@ -22,8 +22,19 @@
             this.classList.toggle("circle");
         };
 
-        document.getElementById("red").ondblclick = function() {
-            this.classList.toggle("up");
+        var red = document.getElementById("red");
+        var timer;
+
+        red.onclick = function() {
+            clearTimeout(timer);
+            timer = setTimeout(function() {
+                red.classList.toggle("big");
+            }, 500);
+        };
+
+        red.ondblclick = function() {
+            clearTimeout(timer);
+            red.classList.toggle("up");
         };
     </script>
 </body>
