@@ -39,4 +39,4 @@ document.write(
     ' ' +
     '<button onclick="location.href=\'bilet18.html\'">Билет 18</button>'+
     ' ' +
-    '<button onclick="location.href=\'bilet18.html\'">Ромбы</button>');
+    '<button onclick="location.href=\'Romb.html\'">Ромбы</button>');
